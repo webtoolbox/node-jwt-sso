@@ -41,8 +41,10 @@ function createSsoUrl(user, jump) {
 // Redirect the logged-in user to the forum:
 res.redirect(createSsoUrl({ email: 'jane@example.com', username: 'jane', name: 'Jane Doe' }));
 
-// Redirect to a specific page after login (using the optional jump parameter):
-res.redirect(createSsoUrl({ email: 'jane@example.com', username: 'jane', name: 'Jane Doe' }, `https://${FORUM_DOMAIN}/categories`));
+// Redirect to a specific page after login with the optional jump parameter:
+res.redirect(createSsoUrl({ email: 'jane@example.com', username: 'jane', name: 'Jane Doe' }, '/categories'));
 ```
+
+The `jump` parameter accepts a relative URL (such as `/categories`), which is recommended because it stays correct if your forum's domain changes. An absolute URL on your forum's own domain is also accepted.
 
 For more details, see the [JWT SSO support article](https://www.websitetoolbox.com/support/single-sign-on-jwt-1045).
